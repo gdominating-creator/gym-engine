@@ -1,6 +1,6 @@
 // Gym Engine service worker. All paths are relative to the scope, so the app works
 // both at the site root and under a GitHub Pages project path (/repo-name/).
-const CACHE_NAME='gym-engine-shell-f97fab5f4dbd8a59';
+const CACHE_NAME='gym-engine-shell-99ad3a3483a2112f';
 const BASE=new URL('./',self.location).href;
 const FILES=['./','style.css','layout.js','palette.js','settings.js','analysis-core.js','analysis.js','app.js','import.js','pwa.js','manifest.webmanifest','icons/gym-192.png','icons/gym-512.png','icons/apple-touch-icon.png'].map(path=>new URL(path,BASE).href);
 const SHELL=FILES[0];
