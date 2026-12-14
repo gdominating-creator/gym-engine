@@ -1,12 +1,12 @@
 const raw=[
 ['abduction','Leg Abduction','Ноги','lbs',null,null,''],
-['calf','Calf Press','Икры','lbs',null,null,'250 × 11'],['hbsq','HBSQ','Ноги','kg',15,null,'25 кг'],['hack','Hack Squat','Квадрицепсы','kg',50,5,'120 × 7'],['legext','Leg Extension','Квадрицепсы','lbs',130,5,'210 × 8'],['add','Adductors','Приводящие','lbs',null,null,'Full stack × 20'],['curl','Leg Curl','Задняя поверхность бедра','lbs',130,5,'190 × 10'],['row','T-Bar Row','Спина','kg',25,5,'60 × 9'],['lat','Lat Pulldown','Спина','lbs',70,5,'130 × 8'],['erect','Erectors','Спина','lbs',150,5,'230 × 10'],['pec','Pec Deck','Грудь','lbs',60,5,'Full stack + 4 × 10'],['chest','Chest Incline','Грудь','lbs',null,null,'150 × 8'],['hammer','Hammer Incline Press','Грудь','lbs',50,5,'80 × 6'],['press','Shoulder Press','Передняя дельта','lbs',50,5,'100 × 8'],['raise','Lateral Raise','Средняя дельта','kg',10,5,'30 × 10'],['rear','Rear Delt Fly','Задняя дельта','lbs',null,null,''],['bicep','Bicep Curl','Бицепс','kg',35,5,'72,5 × 7'],['machine','Machine Bicep','Руки','lbs',70,null,'130 × 8'],['dips','Tricep Dips','Трицепс','lbs',130,null,'170 × 10'],['tri','Triceps Extension','Трицепс','lbs',25,5,'57,5 × 7'],['abs','Ab Crunches','Пресс','lbs',50,5,'130 × 12']];
+['calf','Calf Press','Икры','lbs',null,null,'250 × 11'],['hbsq','HBSQ','Ноги','kg',15,null,'25 кг'],['hack','Hack Squat','Квадрицепсы','kg',50,5,'120 × 7'],['legext','Leg Extension','Квадрицепсы','lbs',130,5,'210 × 8'],['add','Adductors','Приводящие','lbs',null,null,'Full stack × 20'],['curl','Leg Curl','Задняя поверхность бедра','lbs',130,5,'190 × 10'],['row','T-Bar Row','Спина','kg',25,5,'60 × 9'],['lat','Lat Pulldown','Спина','lbs',70,5,'130 × 8'],['erect','Erectors','Спина','lbs',150,5,'230 × 10'],['pec','Pec Deck','Грудь','lbs',60,5,'Full stack + 4 × 10'],['chest','Chest Incline','Грудь','lbs',null,null,'150 × 8'],['hammer','Hammer Incline Press','Грудь','lbs',50,5,'80 × 6'],['press','Shoulder Press','Передняя дельта','lbs',50,5,'100 × 8'],['raise','Lateral Raise','Средняя дельта','kg',10,5,'30 × 10'],['rear','Rear Delt Fly','Задняя дельта','lbs',null,null,''],['bicep','Bicep Curl','Бицепс','kg',35,5,'72,5 × 7'],['machine','Machine Bicep','Руки','lbs',70,null,'130 × 8'],['dips','Tricep Dips','Трицепс','lbs',130,null,'170 × 10'],['tri','Triceps Extension','Трицепс','lbs',25,5,'57,5 × 7'],['abs','Ab Crunches','Пресс','lbs',50,5,'130 × 12'],['squat','Squats','Квадрицепсы','kg',null,null,''],['widerow','Wide Grip Horizontal Row','Спина','kg',null,null,''],['ohtri','Triceps Overhead','Трицепс','kg',null,null,'']];
 const exercises=Object.fromEntries(raw.map(([id,name,group,unit,w,r,pr])=>[id,{id,name,group,unit,w,r,pr}]));
-const retiredExercises=new Set(['abduction','erect','chest','machine','hbsq']);
+const retiredExercises=new Set(['abduction','chest','machine','hbsq']);
 const activeExercises=Object.values(exercises).filter(e=>!retiredExercises.has(e.id));
 const plans=[
-  {day:'Понедельник',ro:'LUNI',date:'01',split:'PUSH',sets:[['hammer',2],['pec',2],['press',2],['raise',2],['dips',2],['tri',1]]},
-  {day:'Вторник',ro:'MARȚI',date:'02',split:'PULL',sets:[['lat',2],['row',2],['rear',2],['bicep',2]]},
+  {day:'Понедельник',ro:'LUNI',date:'01',split:'PUSH',sets:[['hammer',2],['pec',2],['press',2],['raise',2],['dips',2],['tri',1],['ohtri',2]]},
+  {day:'Вторник',ro:'MARȚI',date:'02',split:'PULL',sets:[['lat',2],['row',2],['widerow',2],['rear',2],['bicep',2],['erect',2]]},
   {day:'Четверг',ro:'JOI',date:'04',split:'LEGS',sets:[['hack',2],['legext',2],['curl',2],['add',2],['calf',2],['abs',2]]},
   {day:'Пятница',ro:'VINERI',date:'05',split:'UPPER',sets:[['hammer',2],['pec',2],['row',2],['lat',2],['press',1],['raise',2],['bicep',1],['dips',1],['tri',1]]},
   {day:'Суббота',ro:'SÂMBĂTĂ',date:'06',split:'LOWER',sets:[['hack',2],['legext',2],['curl',2],['add',1],['calf',2],['abs',2]]}
@@ -69,7 +69,7 @@ function openRecordEditor(id){
 function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2800)}
 function save(){try{localStorage.setItem('forma-v1',JSON.stringify(state));window.gymSync?.localChanged()}catch{toast('Не удалось сохранить. Экспортируй результаты.')}}
 function draft(){if(!state.drafts[day])state.drafts[day]={values:{},choices:{},notes:{}};return state.drafts[day]}
-const alternatives={hack:'legext',legext:'hack'};
+const alternatives={hack:'squat',squat:'hack'};
 function chosen(id){const choice=draft().choices[id];return alternatives[id]&&choice===alternatives[id]?choice:id}
 function total(){return plans[day].sets.reduce((a,s)=>a+s[1],0)}
 function done(){return plans[day].sets.reduce((a,[id,n])=>a+Array.from({length:n},(_,i)=>draft().values[id+'-'+(i+1)]?.done?1:0).reduce((x,y)=>x+y,0),0)}
